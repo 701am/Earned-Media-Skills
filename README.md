@@ -1,7 +1,7 @@
 # Earned Media Skills
 **AI agent skills for PR, journalist outreach, and earned media. By 701am.**
 
-28 skills covering the full earned media workflow — from building client context to pitching journalists, managing follow-ups, monitoring the news cycle, and delivering client reports. Works with [OpenCode](https://opencode.ai) (free — no API key needed), Claude Code, Claude Cowork, and any agent that supports the Agent Skills format.
+28 skills covering the full earned media workflow — from building client context to pitching journalists, managing follow-ups, monitoring the news cycle, and delivering client reports. Works with [Grok Build](https://docs.grok.com/build), [Codex](https://learn.chatgpt.com/docs/build-skills), [OpenCode](https://opencode.ai) (free — no API key needed), Claude Code, Claude Cowork, and any agent that supports the Agent Skills format.
 
 ---
 
@@ -19,7 +19,7 @@ The system is built on one principle: **earned media is earned, not manufactured
 
 ### Skills are plain markdown
 
-Each skill is a folder with a SKILL.md file inside. Your agent reads the file and follows the instructions. There is no special syntax, no execution language, no interpreter. Just Claude and markdown.
+Each skill is a folder with a SKILL.md file inside. Your agent reads the file and follows the instructions. There is no special syntax, no execution language, no interpreter. Just an agent and markdown.
 
 ```
 skills/
@@ -30,7 +30,14 @@ skills/
   monitor/
     SKILL.md        ← scans for coverage and pitchable opportunities
   ...
+
+.agents/skills/      ← shared discovery path for Grok Build and Codex
+.grok/skills/        ← Grok Build compatibility path
+.opencode/skills/    ← OpenCode compatibility path
+.claude/skills/      ← Claude Code compatibility path
 ```
+
+The discovery paths are symlinks to `skills/`, so there is one canonical copy of every skill. Edit files in `skills/`; do not create separate platform-specific versions.
 
 ### Client context is the foundation
 
@@ -52,6 +59,22 @@ Two things happen before any output reaches a journalist.
 
 ### Installation
 
+**Grok Build** — clone and open:
+```bash
+git clone https://github.com/701am/earned-media-skills.git
+cd earned-media-skills
+grok
+```
+Grok Build reads `AGENTS.md` and discovers all 28 skills from `.agents/skills/`. The `.grok/skills/` symlink provides the native project path as well. Use `/` in chat to invoke a skill explicitly.
+
+**Codex** — clone and open:
+```bash
+git clone https://github.com/701am/earned-media-skills.git
+cd earned-media-skills
+codex
+```
+Codex reads `AGENTS.md` and discovers the same skills from `.agents/skills/`. Use `/skills` or `$` to invoke a skill explicitly.
+
 **OpenCode** — clone and open (free, no API key required):
 ```bash
 git clone https://github.com/701am/earned-media-skills.git
@@ -61,7 +84,7 @@ opencode
 
 OpenCode comes with **free built-in models** — no API key, no credit card, no setup. Just install and run. The free models are perfectly capable of running all 28 skills: they handle long-form strategy docs, research journalist beats, write targeted pitches, and apply the humanizer. Zero-cost, full capability.
 
-OpenCode discovers all 28 skills automatically via `.opencode/skills/`. Web search and fetch are pre-enabled in `opencode.json` so skills like `journalist-research`, `monitor`, and `newsjacking` can go online.
+OpenCode discovers all 28 skills automatically via `.opencode/skills/` and the shared `.agents/skills/` compatibility path. Web search and fetch are pre-enabled in `opencode.json` so skills like `journalist-research`, `monitor`, and `newsjacking` can go online.
 
 **Claude Code** — clone and run:
 ```bash
@@ -69,17 +92,26 @@ git clone https://github.com/701am/earned-media-skills.git
 cd earned-media-skills
 claude
 ```
-`CLAUDE.md` is a symlink to `AGENTS.md` — Claude picks up the instructions automatically.
+`CLAUDE.md` is a symlink to `AGENTS.md`, and `.claude/skills/` exposes the same collection for Claude-native skill discovery.
 
 **Or copy skills into any project:**
 ```bash
 git clone https://github.com/701am/earned-media-skills.git
+mkdir -p .agents/skills
 cp -r earned-media-skills/skills/* .agents/skills/
 ```
 
-**Or as a submodule:**
+**Or install them for your user account** so Grok Build and Codex can use them across projects:
+```bash
+mkdir -p ~/.agents/skills
+cp -r earned-media-skills/skills/* ~/.agents/skills/
+```
+
+**Or add the repository as a submodule and link its skills:**
 ```bash
 git submodule add https://github.com/701am/earned-media-skills.git .agents/earned-media-skills
+mkdir -p .agents/skills
+ln -s ../earned-media-skills/skills/* .agents/skills/
 ```
 
 ### First session

@@ -17,7 +17,8 @@ description: When the user wants to... [trigger phrases]. Also use when the user
 
 4. Keep SKILL.md under 500 lines
 5. Include a **Related Skills** section at the end
-6. Test by asking Claude Code to use the skill
+6. Keep instructions portable across Grok Build, Codex, OpenCode, and Claude
+7. Test discovery from `.agents/skills/` in Grok Build and Codex
 
 ## Improving an existing skill
 
@@ -46,5 +47,7 @@ If the skill encourages inflation, generic pitches, or spray-and-pray outreach â
 - [ ] `description` includes clear trigger phrases
 - [ ] SKILL.md is under 500 lines
 - [ ] Includes **Related Skills** section
+- [ ] Instructions do not depend on one agent's tools or paths
+- [ ] Skill is discovered from `.agents/skills/` in Grok Build and Codex
 - [ ] No fabricated statistics or claims
 - [ ] Output passes the journalist respect test
